@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<text x="16" y="26" font-size="19" font-weight="600" fill="#efefef">Terminator RS 0.1.0 next to Terminator 2.1.6</text><text x="16" y="48" font-size="14" fill="#9c9c9c">Medians on an Apple M4 Pro. Shorter bars are better.</text>
+<text x="16" y="88" font-size="15" font-weight="600" fill="#efefef">Start until ready</text>
+<text x="16" y="114" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M120 100h60.5a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-60.5z" fill="#338ced"/>
+<text x="192.5" y="114" font-size="14" font-weight="600" fill="#efefef">143 ms</text>
+<text x="16" y="142" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M120 128h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="318.0" y="142" font-size="14" font-weight="600" fill="#efefef">421 ms</text>
+<path d="M120 96v54" stroke="#474747"/>
+<text x="416" y="88" font-size="15" font-weight="600" fill="#efefef">Print 50 MB of text</text>
+<text x="416" y="114" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M520 100h71.7a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-71.7z" fill="#338ced"/>
+<text x="603.7" y="114" font-size="14" font-weight="600" fill="#efefef">0.39 s</text>
+<text x="416" y="142" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M520 128h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="718.0" y="142" font-size="14" font-weight="600" fill="#efefef">0.99 s</text>
+<path d="M520 96v54" stroke="#474747"/>
+<text x="816" y="88" font-size="15" font-weight="600" fill="#efefef">CPU time used for that</text>
+<text x="816" y="114" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M920 100h74.9a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-74.9z" fill="#338ced"/>
+<text x="1006.9" y="114" font-size="14" font-weight="600" fill="#efefef">0.54 s</text>
+<text x="816" y="142" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M920 128h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="1118.0" y="142" font-size="14" font-weight="600" fill="#efefef">1.30 s</text>
+<path d="M920 96v54" stroke="#474747"/>
+<text x="16" y="206" font-size="15" font-weight="600" fill="#efefef">Answer a program's query</text>
+<text x="16" y="232" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M120 218h1.3a1.3 1.3 0 0 1 1.3 1.3v15.3a1.3 1.3 0 0 1 -1.3 1.3h-1.3z" fill="#338ced"/>
+<text x="130.7" y="232" font-size="14" font-weight="600" fill="#efefef">0.23 ms</text>
+<text x="16" y="260" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M120 246h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="318.0" y="260" font-size="14" font-weight="600" fill="#efefef">16.48 ms</text>
+<path d="M120 214v54" stroke="#474747"/>
+<text x="416" y="206" font-size="15" font-weight="600" fill="#efefef">Memory, 1 terminal</text>
+<text x="416" y="232" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M520 218h158.5a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-158.5z" fill="#338ced"/>
+<text x="690.5" y="232" font-size="14" font-weight="600" fill="#efefef">59 MB</text>
+<text x="416" y="260" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M520 246h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="718.0" y="260" font-size="14" font-weight="600" fill="#efefef">69 MB</text>
+<path d="M520 214v54" stroke="#474747"/>
+<text x="816" y="206" font-size="15" font-weight="600" fill="#efefef">Memory, 8 terminals</text>
+<text x="816" y="232" font-size="14" fill="#9c9c9c">Terminator RS</text>
+<path d="M920 218h170.2a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-170.2z" fill="#338ced"/>
+<text x="1102.2" y="232" font-size="14" font-weight="600" fill="#efefef">66 MB</text>
+<text x="816" y="260" font-size="14" fill="#9c9c9c">Terminator</text>
+<path d="M920 246h186.0a4.0 4.0 0 0 1 4.0 4.0v10.0a4.0 4.0 0 0 1 -4.0 4.0h-186.0z" fill="#757575"/>
+<text x="1118.0" y="260" font-size="14" font-weight="600" fill="#efefef">72 MB</text>
+<path d="M920 214v54" stroke="#474747"/>
+</svg>

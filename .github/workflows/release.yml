@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-latest, arch: x86_64, deb: amd64 }
+          - { runner: ubuntu-24.04-arm, arch: aarch64, deb: arm64 }
+    runs-on: ${{ matrix.runner }}
+    # an old glibc keeps the binary usable on older systems
+    container: ubuntu:22.04
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends build-essential ca-certificates curl dpkg-dev git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that the tag matches Cargo.toml
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: |
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: cargo install cargo-deb --locked
+      - run: cargo deb --locked
+      - run: |
+          mkdir out
+          cp target/debian/*.deb "out/terminator-rs_${{ matrix.deb }}.deb"
+          tar -czf "out/terminator-rs-linux-${{ matrix.arch }}.tar.gz" -C target/release terminator-rs -C ../../assets terminator-rs.desktop terminator-rs.svg -C .. LICENSE
+          target/release/terminator-rs --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-${{ matrix.arch }}
+          path: out/*
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup default stable
+      - run: cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+      - run: |
+          mkdir out
+          lipo -create -output out/terminator-rs target/aarch64-apple-darwin/release/terminator-rs target/x86_64-apple-darwin/release/terminator-rs
+          codesign --force --sign - out/terminator-rs
+          out/terminator-rs --version
+          cp LICENSE out/
+          tar -czf terminator-rs-macos-universal.tar.gz -C out terminator-rs LICENSE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: terminator-rs-macos-universal.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: [linux, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: files
+          merge-multiple: true
+      - run: |
+          (cd files && sha256sum -- * | tee ../SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Terminator RS ${GITHUB_REF_NAME#v}" files/* SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Terminator RS
+Comment=Multiple terminals in one window
+Exec=terminator-rs
+Icon=terminator-rs
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Utility;TerminalEmulator;System;
+StartupNotify=true
+StartupWMClass=terminator-rs
+Keywords=terminal;shell;prompt;command;commandline;split;
