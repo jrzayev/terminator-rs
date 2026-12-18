@@ -53,11 +53,12 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: "11.0"
       - run: |
           mkdir out
-          lipo -create -output out/terminator-rs target/aarch64-apple-darwin/release/terminator-rs target/x86_64-apple-darwin/release/terminator-rs
-          codesign --force --sign - out/terminator-rs
-          out/terminator-rs --version
+          lipo -create -output terminator-rs target/aarch64-apple-darwin/release/terminator-rs target/x86_64-apple-darwin/release/terminator-rs
+          ./scripts/build-app.sh terminator-rs out
+          codesign --verify --strict "out/Terminator RS.app"
+          "out/Terminator RS.app/Contents/MacOS/terminator-rs" --version
           cp LICENSE out/
-          tar -czf terminator-rs-macos-universal.tar.gz -C out terminator-rs LICENSE
+          tar -czf terminator-rs-macos-universal.tar.gz -C out "Terminator RS.app" LICENSE
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos

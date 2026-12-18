@@ -44,14 +44,14 @@ The [installer](install.sh) picks the right build for your system and checks its
 |---|---|
 | Ubuntu 22.04+, Debian 12+ and relatives | Installs the `.deb` package with `apt` |
 | Other Linux (glibc 2.35+) | Puts the program in `~/.local/bin` and adds a menu entry |
-| macOS (Apple silicon and Intel) | Puts the program in `~/.local/bin` |
+| macOS 11+ (Apple silicon and Intel) | Puts Terminator RS in Applications and the command in `~/.local/bin` |
 
-Start it with `terminator-rs`, on Linux also from the app menu.
+Start it from the app menu or Applications, or with `terminator-rs`.
 
 <details>
 <summary>Other ways to install, and how to remove it</summary>
 
-**Download it yourself:** packages for x86-64 and ARM64 are on the [release page](https://github.com/jrzayev/terminator-rs/releases/latest). On Debian and Ubuntu, `sudo apt install ./terminator-rs_amd64.deb` also updates an older version. On macOS, allow a file that was downloaded with a browser with `xattr -d com.apple.quarantine terminator-rs`.
+**Download it yourself:** packages for x86-64 and ARM64 are on the [release page](https://github.com/jrzayev/terminator-rs/releases/latest). On Debian and Ubuntu, `sudo apt install ./terminator-rs_amd64.deb` also updates an older version. On macOS, unpack the archive, move the app to Applications and allow it once with `xattr -dr com.apple.quarantine "/Applications/Terminator RS.app"`, because it is not signed with an Apple certificate.
 
 **With Rust 1.88 or newer:**
 
@@ -60,7 +60,7 @@ git clone https://github.com/jrzayev/terminator-rs
 cargo install --locked --path terminator-rs
 ```
 
-**Remove it:** `sudo apt remove terminator-rs`, or delete `~/.local/bin/terminator-rs` and `~/.local/share/applications/terminator-rs.desktop`. Settings are in `~/.config/terminator-rs`.
+**Remove it:** `sudo apt remove terminator-rs` on Debian and Ubuntu. Elsewhere delete `~/.local/bin/terminator-rs`, and also `/Applications/Terminator RS.app` on macOS or `~/.local/share/applications/terminator-rs.desktop` on Linux. Settings are in `~/.config/terminator-rs`.
 
 </details>
 
@@ -233,7 +233,7 @@ cd terminator-rs
 cargo run --release
 ```
 
-`cargo test` runs the tests. `./scripts/build-deb.sh` builds a `.deb` package on Linux, or on a Mac with Docker. [CI](.github/workflows/ci.yml) runs the tests and lints on Linux and macOS for every change, and a version tag [builds and publishes a release](.github/workflows/release.yml).
+`cargo test` runs the tests. `./scripts/build-app.sh` makes the macOS app from the compiled program. `./scripts/build-deb.sh` builds a `.deb` package on Linux, or on a Mac with Docker. [CI](.github/workflows/ci.yml) runs the tests and lints on Linux and macOS for every change, and a version tag [builds and publishes a release](.github/workflows/release.yml).
 
 ## Built by Claude
 

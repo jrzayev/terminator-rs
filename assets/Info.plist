@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>terminator-rs</string>
+    <key>CFBundleIconFile</key>
+    <string>terminator-rs</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.jrzayev.terminator-rs</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Terminator RS</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@VERSION@</string>
+    <key>CFBundleVersion</key>
+    <string>@VERSION@</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.developer-tools</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>11.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>A program in the terminal wants to control other apps.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>A program in the terminal wants to use Bluetooth.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>A program in the terminal wants to use your calendars.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>A program in the terminal wants to use your calendars.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>A program in the terminal wants to use the camera.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>A program in the terminal wants to use your contacts.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>A program in the terminal wants to use the local network.</string>
+    <key>NSLocationUsageDescription</key>
+    <string>A program in the terminal wants to use your location.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>A program in the terminal wants to use the microphone.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>A program in the terminal wants to use your photos.</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>A program in the terminal wants to use your reminders.</string>
+    <key>NSRemindersUsageDescription</key>
+    <string>A program in the terminal wants to use your reminders.</string>
+</dict>
+</plist>

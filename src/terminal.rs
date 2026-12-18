@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -28,6 +28,9 @@ static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 
 /// Terminals whose shell may still be saving its history.
 static OPEN: AtomicUsize = AtomicUsize::new(0);
+
+/// Start login shells even if the profile does not ask for it.
+pub static LOGIN_SHELLS: AtomicBool = AtomicBool::new(false);
 
 const HANGUP_WAIT: Duration = Duration::from_millis(500);
 
@@ -266,7 +269,7 @@ impl Terminal {
         let id = next_id();
         let shell_prog = user_shell();
         let mut args: Vec<String> = Vec::new();
-        if profile.login_shell {
+        if profile.login_shell || LOGIN_SHELLS.load(Ordering::Relaxed) {
             args.push("-l".into());
         }
         let command = opts.command.clone().or_else(|| {

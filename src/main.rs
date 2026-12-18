@@ -1,4 +1,6 @@
 mod config;
+#[cfg(target_os = "macos")]
+mod finder;
 mod gtk;
 mod icons;
 mod menu;
@@ -421,6 +423,8 @@ fn main() {
         }
         return;
     }
+    #[cfg(target_os = "macos")]
+    finder::prepare();
     let cfg = Config::load(cli.config.as_deref());
     let startup = match validate_cli(&cli, &cfg) {
         Ok(s) => s,
