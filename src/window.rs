@@ -154,7 +154,7 @@ struct MouseState {
     next_scroll: Option<Instant>,
 }
 
-/// Clipboard access, one for all windows of the process.
+/// Clipboard access, one for all windows of the process. GNOME gives the clipboard to only one connection.
 pub struct Clip {
     cb: Option<arboard::Clipboard>,
     #[cfg(all(unix, not(target_os = "macos")))]
@@ -205,9 +205,10 @@ impl Clip {
     fn get(&mut self) -> String {
         #[cfg(all(unix, not(target_os = "macos")))]
         if let Some(c) = &self.wayland {
-            return c.load().unwrap_or_default();
+            return c.load().inspect_err(|e| log::debug!("clipboard get failed: {e}")).unwrap_or_default();
         }
-        self.cb.as_mut().and_then(|c| c.get_text().ok()).unwrap_or_default()
+        let Some(cb) = &mut self.cb else { return String::new() };
+        cb.get_text().inspect_err(|e| log::debug!("clipboard get failed: {e}")).unwrap_or_default()
     }
 
     fn set_primary(&mut self, s: String) {
@@ -337,7 +338,7 @@ impl TermWindow {
         pollster::block_on(painter.set_window(egui::ViewportId::ROOT, Some(window.clone())))?;
         let ctx = egui::Context::default();
         ctx.options_mut(|o| o.zoom_with_keyboard = false);
-        let state = egui_winit::State::new(
+        let mut state = egui_winit::State::new(
             ctx.clone(),
             egui::ViewportId::ROOT,
             &window,
@@ -345,6 +346,8 @@ impl TermWindow {
             None,
             painter.max_texture_side(),
         );
+        // egui-winit only reports a paste if its own text is not empty
+        state.set_clipboard_text(" ".into());
         window.set_ime_allowed(true);
         let theme = gtk::theme_for(cfg.global.theme);
         let sys_fonts = gtk::detect_fonts();
@@ -1055,7 +1058,8 @@ impl TermWindow {
                 }
             }
             Action::Copy => {
-                if let Some(s) = focused.and_then(|f| self.terminals.get(&f)).and_then(|t| t.term.lock().selection_to_string()) {
+                let text = focused.and_then(|f| self.terminals.get(&f)).and_then(|t| t.term.lock().selection_to_string());
+                if let Some(s) = text.filter(|s| !s.is_empty()) {
                     self.clip.borrow_mut().set(s);
                 }
             }
@@ -1749,7 +1753,11 @@ impl TermWindow {
             }
             WindowEvent::KeyboardInput { event: key, is_synthetic, .. } => {
                 if self.ui_has_keyboard() {
+                    let n = self.state.egui_input().events.len();
                     let r = self.state.on_window_event(&self.window, event);
+                    if let Some(egui::Event::Paste(text)) = self.state.egui_input_mut().events.get_mut(n) {
+                        *text = self.clip.borrow_mut().get().replace("\r\n", "\n");
+                    }
                     if r.repaint {
                         self.window.request_redraw();
                     }
@@ -1974,11 +1982,15 @@ impl TermWindow {
         }
         let raw = self.state.take_egui_input(&self.window);
         let ctx = self.ctx.clone();
-        let out = ctx.run(raw, |ctx| self.ui(ctx, cfg));
+        let mut out = ctx.run(raw, |ctx| self.ui(ctx, cfg));
         // egui turns the input method off when no text field is focused, terminals need it too
         self.state.set_allow_ime(out.platform_output.ime.is_some());
         if out.platform_output.ime.is_some() {
             self.ime_area = None;
+        }
+        let copied = std::mem::take(&mut out.platform_output.copied_text);
+        if !copied.is_empty() {
+            self.clip.borrow_mut().set(copied);
         }
         self.state.handle_platform_output(&self.window, out.platform_output);
         let prims = ctx.tessellate(out.shapes, out.pixels_per_point);

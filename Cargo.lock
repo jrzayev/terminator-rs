@@ -708,11 +708,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0a9c430f4f816340e8e8c1b20eec274186b1be6bc4c7dfc467ed50d57abc36c6"
 dependencies = [
  "ahash",
- "arboard",
  "egui",
  "log",
  "raw-window-handle",
- "smithay-clipboard",
  "web-time",
  "webbrowser",
  "winit",
@@ -2630,7 +2628,7 @@ dependencies = [
 
 [[package]]
 name = "terminator-rs"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ab_glyph",
  "alacritty_terminal",

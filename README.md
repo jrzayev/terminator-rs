@@ -38,6 +38,8 @@ curl -fsSL https://raw.githubusercontent.com/jrzayev/terminator-rs/main/install.
 
 **Update:** run the same command again. Your settings are kept.
 
+**Older version:** put `VERSION=v0.1.1` before `sh` in the same command. The installer asks before it replaces a newer version.
+
 The [installer](install.sh) picks the right build for your system and checks its SHA-256 sum.
 
 | System | What it does |
