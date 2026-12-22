@@ -407,6 +407,8 @@ impl TermWindow {
         };
         w.setup_fonts(cfg);
         gtk::apply_style(&w.ctx, &w.theme, w.ui_px);
+        #[cfg(target_os = "macos")]
+        w.window.set_transparent(see_through(cfg));
         w.prev_bases = cfg.profiles.iter().map(|(n, p)| (n.clone(), w.base_font_size(p))).collect();
         // load the fonts and the window size, so terminals start with their final grid
         let raw = w.state.take_egui_input(&w.window);
@@ -602,6 +604,8 @@ impl TermWindow {
             self.window.set_window_level(if flags.1 { WindowLevel::AlwaysOnTop } else { WindowLevel::Normal });
         }
         self.win_flags = flags;
+        #[cfg(target_os = "macos")]
+        self.window.set_transparent(see_through(cfg));
         self.window.request_redraw();
     }
 
